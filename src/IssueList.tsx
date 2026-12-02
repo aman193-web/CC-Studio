@@ -78,7 +78,24 @@ export function IssueList({
       groupBy === 'None' ? collapsed.has(`i-${issue.id}`) : !collapsed.has(`i-${issue.id}`);
     return (
       <Fragment key={issue.id}>
-        <tr data-issue-id={issue.id}>
+        <tr
+          data-issue-id={issue.id}
+          className="cc-clickable-issue-row"
+          onClick={(event) => {
+            const target = event.target as Element;
+            // Keep nested controls independent; the title remains the keyboard entry point.
+            if (
+              event.defaultPrevented ||
+              target.closest(
+                'button, a, input, select, textarea, label, summary, [role="button"], [role="link"], [contenteditable="true"]',
+              )
+            )
+              return;
+            const selection = window.getSelection();
+            if (selection?.toString() && event.currentTarget.contains(selection.anchorNode)) return;
+            onOpen(issue.id);
+          }}
+        >
           <td>
             <div className="cc-list-title-row" style={{ paddingLeft: Math.min(depth, 4) * 17 }}>
               {(groupBy === 'None' ? allChildren.length : children.length) ? (
