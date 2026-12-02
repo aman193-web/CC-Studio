@@ -281,3 +281,10 @@
     gap: 16px;
   }
 }
+
+.cc-issue-table .cc-clickable-issue-row {
+  cursor: pointer;
+}
+.cc-issue-table .cc-clickable-issue-row:focus-within {
+  background: #faf7ff;
+}
